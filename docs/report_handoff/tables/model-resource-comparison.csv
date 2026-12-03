@@ -1,0 +1,10 @@
+measure,unit,resnet18,yolo26n_cls
+Trainable parameters,count,11180103,1540071
+Float32 parameters only,MiB,42.64870834350586,5.874904632568359
+Training checkpoint on disk (includes optimizer),MiB,128.06150150299072,17.818992614746094
+Peak allocated GPU tensor memory,MiB,619.9853515625,358.80908203125
+Full training loop,minutes,48.844332915000265,51.0144159712169
+model_only: median_ms,ms,93.77066499655484,25.429072997212643
+model_only: p95_ms,ms,130.38995425267788,35.4752126040694
+preprocessing_and_inference: median_ms,ms,103.12969499864266,32.88810000231024
+preprocessing_and_inference: p95_ms,ms,137.9231557035382,44.586527000501526

@@ -1,0 +1,289 @@
+{
+  "added_custom_sessions": [
+    "P001/20261129_174408_731fce12"
+  ],
+  "added_custom_summary": {
+    "test": {
+      "classes": {
+        "idle": 18,
+        "mute": 24,
+        "next": 18,
+        "pause": 17,
+        "play": 14,
+        "previous": 21,
+        "unmute": 19
+      },
+      "images": 131,
+      "participants": 1,
+      "sessions": 1
+    },
+    "train": {
+      "classes": {
+        "idle": 85,
+        "mute": 112,
+        "next": 86,
+        "pause": 78,
+        "play": 67,
+        "previous": 101,
+        "unmute": 89
+      },
+      "images": 618,
+      "participants": 1,
+      "sessions": 1
+    },
+    "val": {
+      "classes": {
+        "idle": 18,
+        "mute": 24,
+        "next": 18,
+        "pause": 17,
+        "play": 14,
+        "previous": 22,
+        "unmute": 19
+      },
+      "images": 132,
+      "participants": 1,
+      "sessions": 1
+    }
+  },
+  "capture_grouping": {
+    "dhash_bits": 256,
+    "edges_by_reason": {
+      "similar_nearby_capture": 100
+    },
+    "exact_duplicates": "decoded RGB pixels",
+    "groups": 1525,
+    "max_95th_percentile_pixel_difference": 16.0,
+    "max_hamming_distance": 6,
+    "max_mean_pixel_difference": 4.0,
+    "max_seconds": 3.0,
+    "thumbnail_size": [
+      128,
+      96
+    ]
+  },
+  "classes": [
+    "idle",
+    "play",
+    "pause",
+    "next",
+    "previous",
+    "mute",
+    "unmute"
+  ],
+  "custom_session_counts": {
+    "20261125_205100_007ff305": {
+      "test": 20,
+      "train": 99,
+      "val": 22
+    },
+    "20261127_130948_93701150": {
+      "test": 38,
+      "train": 183,
+      "val": 42
+    },
+    "20261128_193109_9f90610a": {
+      "test": 49,
+      "train": 239,
+      "val": 52
+    },
+    "20261129_174408_731fce12": {
+      "test": 131,
+      "train": 618,
+      "val": 132
+    }
+  },
+  "custom_split": "parent assignments fixed; new sessions split by capture group and class, target 70/15/15",
+  "custom_split_ratios": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  },
+  "custom_split_seed": 42,
+  "excluded": {
+    "conflicting_annotation": 1,
+    "curated_removal": 456
+  },
+  "hagrid_mapping": {
+    "like": "play",
+    "mute": "mute",
+    "ok": "unmute",
+    "one": "previous",
+    "palm": "pause",
+    "peace": "next",
+    "peace_inverted": "next",
+    "stop": "pause"
+  },
+  "limitations": [
+    "Custom data is one participant and mixed sessions: evaluation concerns familiar recording conditions, not unseen people/sessions.",
+    "Temporal/perceptual grouping reduces near-duplicate overlap but does not remove all within-session correlation.",
+    "Partitions reuse images from earlier experiments; train new models from ImageNet, not old gesture checkpoints.",
+    "Revised test images include frames used in earlier training/validation; this is a new partition, not a fresh external blind test.",
+    "Public idle means unsupported gestures, not necessarily no-hand frames.",
+    "No-gesture hand annotations accompanying commands are not standalone idle images.",
+    "New session capture groups are distributed across splits; the added test cohort is not a held-out session.",
+    "Compare checkpoints on identical previous and added test cohorts, not on different pooled test sets."
+  ],
+  "parent_dataset": "dataset-v3",
+  "parent_manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+  "parent_splits_preserved": true,
+  "public_split": "sha256 participant hash: 70% train / 15% val / 15% test",
+  "schema_version": 3,
+  "seed": 42,
+  "sha256": {
+    "combined_test.csv": "e0937b2e5468acfb619a7e3791d48122d3c697df5e8666b4996316d13250aeaf",
+    "combined_train.csv": "0fd9d7fcb21ac184e4fe24f0f45ba89e76cbd5f3165cb5d5001ed796fd920a62",
+    "combined_val.csv": "606acfaaeed6a0b546039dc8686900faa9b62c7a6732b09834a61467e9f3998e",
+    "custom_added_test.csv": "99394b0cf2ac69f58c496b9c1714961a59c2a3088d64ce9c419bd87bd794b98d",
+    "custom_added_train.csv": "6bbb403194ac27e1c518e7b763de9505ffef3cb8c4bdd3fcb87ec99b26faeb1a",
+    "custom_added_val.csv": "78b11b01cd23757c69052a4e6c3ebceacaa4dcde67b0321c19042fa6e52a2664",
+    "custom_group_edges.csv": "48b45a9c1a5a3177f25a5321a1c4c0512e818c154a1cdc39f148880f7721cfa4",
+    "custom_group_members.csv": "4fb18eaa539416f106a555231d560ee3d128c2ce205da7364d691ac325f24396",
+    "custom_previous_test.csv": "049cbbac6423ece11184d77cf0097253f11885ba9358a1df3e66204069387899",
+    "custom_previous_train.csv": "bace77c434dd9b6288e51797e2646bc1232c8d1952cd717aa12eabcc65784667",
+    "custom_previous_val.csv": "a452e4179ab7c1f1f5c0e8d312f210196a3ab65f051875c60ddcf1a66b457d4f",
+    "custom_test.csv": "3c74bbee12def22941609bcd840194be00b871b443d2094b42f39398dfc467d6",
+    "custom_train.csv": "56d545af589e5892c8088d5fabcf5bee00eae8cefc172ee114991a58e0130eea",
+    "custom_val.csv": "e2280667e84920351516737d3bf4352ff9bda442ad939b7a728b91d452d1036b",
+    "excluded.csv": "ae275bad607b5b6ab2a9b9bf681ba9127d335163338a984377f6750e9d2e3dbd",
+    "hagrid_test.csv": "bb1c10f6a596afe928c42b154d6318ded98417c64756e1e88e6f7e468ca7f595",
+    "hagrid_train.csv": "e40199e1aa4c1cd87d76da67d07c99c136d1e272a6c60bdf5d86693978d84f7a",
+    "hagrid_val.csv": "b0660d7466cef6629fa56970c6339b1c2b0bc7361afd7f2dd0236d7f359ac898",
+    "manifest.csv": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4"
+  },
+  "summary": {
+    "combined": {
+      "test": {
+        "classes": {
+          "idle": 2674,
+          "mute": 303,
+          "next": 575,
+          "pause": 563,
+          "play": 278,
+          "previous": 339,
+          "unmute": 293
+        },
+        "images": 5025,
+        "participants": 1196,
+        "sessions": 1199
+      },
+      "train": {
+        "classes": {
+          "idle": 12625,
+          "mute": 1448,
+          "next": 2636,
+          "pause": 2580,
+          "play": 1374,
+          "previous": 1404,
+          "unmute": 1400
+        },
+        "images": 23467,
+        "participants": 5556,
+        "sessions": 5559
+      },
+      "val": {
+        "classes": {
+          "idle": 2662,
+          "mute": 325,
+          "next": 527,
+          "pause": 577,
+          "play": 285,
+          "previous": 298,
+          "unmute": 291
+        },
+        "images": 4965,
+        "participants": 1223,
+        "sessions": 1226
+      }
+    },
+    "custom": {
+      "test": {
+        "classes": {
+          "idle": 34,
+          "mute": 39,
+          "next": 33,
+          "pause": 29,
+          "play": 30,
+          "previous": 38,
+          "unmute": 35
+        },
+        "images": 238,
+        "participants": 1,
+        "sessions": 4
+      },
+      "train": {
+        "classes": {
+          "idle": 160,
+          "mute": 185,
+          "next": 159,
+          "pause": 142,
+          "play": 145,
+          "previous": 184,
+          "unmute": 164
+        },
+        "images": 1139,
+        "participants": 1,
+        "sessions": 4
+      },
+      "val": {
+        "classes": {
+          "idle": 35,
+          "mute": 41,
+          "next": 35,
+          "pause": 31,
+          "play": 30,
+          "previous": 41,
+          "unmute": 35
+        },
+        "images": 248,
+        "participants": 1,
+        "sessions": 4
+      }
+    },
+    "hagrid": {
+      "test": {
+        "classes": {
+          "idle": 2640,
+          "mute": 264,
+          "next": 542,
+          "pause": 534,
+          "play": 248,
+          "previous": 301,
+          "unmute": 258
+        },
+        "images": 4787,
+        "participants": 1195,
+        "sessions": 1195
+      },
+      "train": {
+        "classes": {
+          "idle": 12465,
+          "mute": 1263,
+          "next": 2477,
+          "pause": 2438,
+          "play": 1229,
+          "previous": 1220,
+          "unmute": 1236
+        },
+        "images": 22328,
+        "participants": 5555,
+        "sessions": 5555
+      },
+      "val": {
+        "classes": {
+          "idle": 2627,
+          "mute": 284,
+          "next": 492,
+          "pause": 546,
+          "play": 255,
+          "previous": 257,
+          "unmute": 256
+        },
+        "images": 4717,
+        "participants": 1222,
+        "sessions": 1222
+      }
+    }
+  },
+  "unsupported_public_gestures": "idle"
+}

@@ -1,0 +1,76 @@
+{
+  "batch_size": 32,
+  "classes": [
+    "idle",
+    "play",
+    "pause",
+    "next",
+    "previous",
+    "mute",
+    "unmute"
+  ],
+  "code_sha256": {
+    "experiments/__init__.py": "530fc494477f79365ae7f16ee43620e1f7bc068b95d4802caa86b79eaf105a15",
+    "experiments/evaluate_resnet.py": "6651aecdc83c2307eef619e24014ef079f87f9e7777e27db4cbb47984caccc61",
+    "experiments/package_nibi.py": "267d85dc191356a71b62b3d41481bbfd94dca4e36e9cfea59d55dc919ea806d9",
+    "experiments/train_resnet.py": "c6249a6339fdf86c68f1f020c25f0ab558165a1dd5d28d8fe975fe857fa0e365",
+    "src/__init__.py": "a0405990c249af87d83b57bcd3c0a9893d71c48500a310475e9ffd0eb87573d8",
+    "src/config.py": "0fbd7fb013ffeded2b1a34e7465b4b7d6da6d34dcbfad37be1e10dde7ba27948",
+    "src/data/__init__.py": "b2b0b9e78304cf2d211ada1f3d97ac91a8a65e4b5c46831d5bda57c4c9d57f2c",
+    "src/data/audit_custom.py": "c2625bd2a53e31a0d39037a395f8f9b8af165d42dccf71d0084412a6540c29e7",
+    "src/data/audit_dataset.py": "6876e2360cac486735129ed69c03f807121bcefcff5c5e2f369926f6a4d0ef93",
+    "src/data/capture_webcam.py": "4d5caf3a13f888c15a00236a884504a226ff8de8db0c2a176d5dbaee28a1c1e5",
+    "src/data/dataset.py": "e80d3e7c1c1494ecfc62d709219a96181bb4469c2adb5b4b705143c09c0a8731",
+    "src/data/manifest.py": "cc13b3130438bda59aeb2ec5c63dae5339f92e5b2ac5a67847a00624f0b2ed66",
+    "src/data/prepare_dataset.py": "d664944714449762ea5b410a04069f88758866f1f8440c16284e2fd690d6a68e",
+    "src/data/prepare_mixed_dataset.py": "98449e821e3b252c0f02cd133c780f9313ca8e93fb2823778f03f0d1b3ce9126",
+    "src/data/visualize_dataset.py": "d5ac53a8c5d1b10bd1e7e1aa8c9d17cf03377610c84ea57e05a1739f033816be",
+    "src/models/__init__.py": "ffa471687b58506aeafd67b993067b816a17729680e566c702db283933117250",
+    "src/models/metrics.py": "b6528295686ae5273df4ebf068d42052bbe36c75d8e84a573af3309e2f088f12",
+    "src/models/resnet.py": "bb0a01a7f570f5c1eb1ef09f7af1134538af15e361e19581ad3288b1629f3427"
+  },
+  "cuda": "13.2",
+  "custom_fraction": 0.2,
+  "data_root": "/scratch/aeon/kinesis/data",
+  "dataset_protocol": "mixed sessions; capture groups stratified by participant/session/class; target 70/15/15",
+  "device": "cuda",
+  "device_name": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+  "epochs": 20,
+  "experiment": "baseline",
+  "limit_per_class": 0,
+  "lr": 0.0001,
+  "manifest_dir": "/scratch/aeon/kinesis/data/processed/dataset-v3",
+  "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+  "output": "/scratch/aeon/kinesis/runs/baseline-full-dataset-v3-29033502",
+  "patience": 5,
+  "pipeline_check_only": false,
+  "preprocessing": {
+    "fill": [
+      124,
+      116,
+      104
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "resize": "letterbox",
+    "size": 224,
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "python": "3.11.5",
+  "samples_per_epoch": 22328,
+  "seed": 42,
+  "selection": "mean public/custom validation macro F1; no test data",
+  "slurm_job_id": "29033502",
+  "threads": 2,
+  "torch": "2.14.1",
+  "torchvision": "0.29.2",
+  "weights": "imagenet",
+  "workers": 0
+}

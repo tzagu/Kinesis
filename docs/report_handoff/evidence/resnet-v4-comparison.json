@@ -1,0 +1,2026 @@
+{
+  "checked_image_hashes": 5273,
+  "classes": [
+    "idle",
+    "play",
+    "pause",
+    "next",
+    "previous",
+    "mute",
+    "unmute"
+  ],
+  "created_at_utc": "2026-11-30T01:25:42.858812+00:00",
+  "environment": {
+    "device": "cpu",
+    "pillow": "13.0.0",
+    "python": "3.12.7",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "evaluation_note": "No training, split, threshold, or hyperparameter changes made using test results.",
+  "evaluation_script_sha256": "f4a02c2fbe6b588bc7794cd0ce4566da53a9a5d7af2c4e52f0d4531e07ad2386",
+  "limitations": [
+    "Custom data is one participant and mixed sessions: evaluation concerns familiar recording conditions, not unseen people/sessions.",
+    "Temporal/perceptual grouping reduces near-duplicate overlap but does not remove all within-session correlation.",
+    "Partitions reuse images from earlier experiments; train new models from ImageNet, not old gesture checkpoints.",
+    "Revised test images include frames used in earlier training/validation; this is a new partition, not a fresh external blind test.",
+    "Public idle means unsupported gestures, not necessarily no-hand frames.",
+    "No-gesture hand annotations accompanying commands are not standalone idle images.",
+    "New session capture groups are distributed across splits; the added test cohort is not a held-out session.",
+    "Compare checkpoints on identical previous and added test cohorts, not on different pooled test sets.",
+    "One training seed per version; results do not establish statistical significance.",
+    "Static images do not measure temporal gesture-gate or live-camera performance."
+  ],
+  "manifests": {
+    "v3": {
+      "combined_test.csv": "2899499cb40512d4724c28dc95ab7cf34866199cbd6e42602196a54598144007",
+      "combined_train.csv": "da48b8c14356ea2feffaa66b4f2062686bfab54921bd440fb8db3f4a52f3d919",
+      "combined_val.csv": "18ecc622c219bab8bbcd6b4e77c4035b07f028748bfb9a4a019dfb2c7a2e80a8",
+      "custom_group_edges.csv": "138d1763e28fe645ede910cf401fa3a82768e2d30385ee656f32c264da6eaf3a",
+      "custom_group_members.csv": "7d4a409c1100ddca2a814dec9aea1f52f3edb3c6c8b9ac6937d8d76229126926",
+      "custom_test.csv": "049cbbac6423ece11184d77cf0097253f11885ba9358a1df3e66204069387899",
+      "custom_train.csv": "bace77c434dd9b6288e51797e2646bc1232c8d1952cd717aa12eabcc65784667",
+      "custom_val.csv": "a452e4179ab7c1f1f5c0e8d312f210196a3ab65f051875c60ddcf1a66b457d4f",
+      "excluded.csv": "0f7eb6621d0999690f9012dfc4addc30759f74dc3ede76d1db63f668e9d102bb",
+      "hagrid_test.csv": "bb1c10f6a596afe928c42b154d6318ded98417c64756e1e88e6f7e468ca7f595",
+      "hagrid_train.csv": "e40199e1aa4c1cd87d76da67d07c99c136d1e272a6c60bdf5d86693978d84f7a",
+      "hagrid_val.csv": "b0660d7466cef6629fa56970c6339b1c2b0bc7361afd7f2dd0236d7f359ac898",
+      "manifest.csv": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b"
+    },
+    "v4": {
+      "combined_test.csv": "e0937b2e5468acfb619a7e3791d48122d3c697df5e8666b4996316d13250aeaf",
+      "combined_train.csv": "0fd9d7fcb21ac184e4fe24f0f45ba89e76cbd5f3165cb5d5001ed796fd920a62",
+      "combined_val.csv": "606acfaaeed6a0b546039dc8686900faa9b62c7a6732b09834a61467e9f3998e",
+      "custom_added_test.csv": "99394b0cf2ac69f58c496b9c1714961a59c2a3088d64ce9c419bd87bd794b98d",
+      "custom_added_train.csv": "6bbb403194ac27e1c518e7b763de9505ffef3cb8c4bdd3fcb87ec99b26faeb1a",
+      "custom_added_val.csv": "78b11b01cd23757c69052a4e6c3ebceacaa4dcde67b0321c19042fa6e52a2664",
+      "custom_group_edges.csv": "48b45a9c1a5a3177f25a5321a1c4c0512e818c154a1cdc39f148880f7721cfa4",
+      "custom_group_members.csv": "4fb18eaa539416f106a555231d560ee3d128c2ce205da7364d691ac325f24396",
+      "custom_previous_test.csv": "049cbbac6423ece11184d77cf0097253f11885ba9358a1df3e66204069387899",
+      "custom_previous_train.csv": "bace77c434dd9b6288e51797e2646bc1232c8d1952cd717aa12eabcc65784667",
+      "custom_previous_val.csv": "a452e4179ab7c1f1f5c0e8d312f210196a3ab65f051875c60ddcf1a66b457d4f",
+      "custom_test.csv": "3c74bbee12def22941609bcd840194be00b871b443d2094b42f39398dfc467d6",
+      "custom_train.csv": "56d545af589e5892c8088d5fabcf5bee00eae8cefc172ee114991a58e0130eea",
+      "custom_val.csv": "e2280667e84920351516737d3bf4352ff9bda442ad939b7a728b91d452d1036b",
+      "excluded.csv": "ae275bad607b5b6ab2a9b9bf681ba9127d335163338a984377f6750e9d2e3dbd",
+      "hagrid_test.csv": "bb1c10f6a596afe928c42b154d6318ded98417c64756e1e88e6f7e468ca7f595",
+      "hagrid_train.csv": "e40199e1aa4c1cd87d76da67d07c99c136d1e272a6c60bdf5d86693978d84f7a",
+      "hagrid_val.csv": "b0660d7466cef6629fa56970c6339b1c2b0bc7361afd7f2dd0236d7f359ac898",
+      "manifest.csv": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4"
+    }
+  },
+  "models": {
+    "v3": {
+      "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+      "checkpoint_sha256": "c6c2b7c7f16c6565a363a8edcb6ef5768653e9d48a2dc7c1936893e88b2f2caf",
+      "custom_validation_reproduced": false,
+      "epoch": 18,
+      "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+      "pipeline_check_only": false,
+      "test": {
+        "combined-all-test": {
+          "accuracy": 0.8744278606965175,
+          "balanced_accuracy": 0.8472632926380035,
+          "confusion_matrix": [
+            [
+              2438,
+              89,
+              51,
+              31,
+              44,
+              4,
+              17
+            ],
+            [
+              24,
+              245,
+              2,
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              55,
+              5,
+              493,
+              0,
+              6,
+              1,
+              3
+            ],
+            [
+              112,
+              3,
+              2,
+              448,
+              5,
+              1,
+              4
+            ],
+            [
+              78,
+              8,
+              3,
+              4,
+              243,
+              1,
+              2
+            ],
+            [
+              13,
+              2,
+              0,
+              0,
+              0,
+              288,
+              0
+            ],
+            [
+              41,
+              3,
+              10,
+              0,
+              0,
+              0,
+              239
+            ]
+          ],
+          "images": 5025,
+          "loss": 0.47638901529620536,
+          "macro_f1": 0.8525385274402794,
+          "per_class": {
+            "idle": {
+              "f1": 0.8971481140754369,
+              "precision": 0.8830134009416878,
+              "recall": 0.9117427075542259,
+              "support": 2674
+            },
+            "mute": {
+              "f1": 0.9536423841059603,
+              "precision": 0.9568106312292359,
+              "recall": 0.9504950495049505,
+              "support": 303
+            },
+            "next": {
+              "f1": 0.846081208687441,
+              "precision": 0.9256198347107438,
+              "recall": 0.7791304347826087,
+              "support": 575
+            },
+            "pause": {
+              "f1": 0.8772241992882562,
+              "precision": 0.8787878787878788,
+              "recall": 0.8756660746003553,
+              "support": 563
+            },
+            "play": {
+              "f1": 0.7740916271721959,
+              "precision": 0.6901408450704225,
+              "recall": 0.8812949640287769,
+              "support": 278
+            },
+            "previous": {
+              "f1": 0.7629513343799058,
+              "precision": 0.8154362416107382,
+              "recall": 0.7168141592920354,
+              "support": 339
+            },
+            "unmute": {
+              "f1": 0.8566308243727598,
+              "precision": 0.9018867924528302,
+              "recall": 0.8156996587030717,
+              "support": 293
+            }
+          }
+        },
+        "custom-added-test": {
+          "accuracy": 0.7099236641221374,
+          "balanced_accuracy": 0.7202784622620978,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "checkpoint_sha256": "c6c2b7c7f16c6565a363a8edcb6ef5768653e9d48a2dc7c1936893e88b2f2caf",
+          "confusion_matrix": [
+            [
+              16,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              11,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              4,
+              0,
+              0,
+              7,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              0,
+              0,
+              0,
+              19,
+              0
+            ],
+            [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0,
+              11
+            ]
+          ],
+          "elapsed_seconds": 3.666159347019857,
+          "epoch": 18,
+          "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+          "images": 131,
+          "loss": 1.4786377972318927,
+          "macro_f1": 0.7141244405565874,
+          "per_class": {
+            "idle": {
+              "f1": 0.5517241379310345,
+              "precision": 0.4,
+              "recall": 0.8888888888888888,
+              "support": 18
+            },
+            "mute": {
+              "f1": 0.8636363636363636,
+              "precision": 0.95,
+              "recall": 0.7916666666666666,
+              "support": 24
+            },
+            "next": {
+              "f1": 0.8387096774193549,
+              "precision": 1.0,
+              "recall": 0.7222222222222222,
+              "support": 18
+            },
+            "pause": {
+              "f1": 0.8648648648648649,
+              "precision": 0.8,
+              "recall": 0.9411764705882353,
+              "support": 17
+            },
+            "play": {
+              "f1": 0.6875,
+              "precision": 0.6111111111111112,
+              "recall": 0.7857142857142857,
+              "support": 14
+            },
+            "previous": {
+              "f1": 0.4827586206896552,
+              "precision": 0.875,
+              "recall": 0.3333333333333333,
+              "support": 21
+            },
+            "unmute": {
+              "f1": 0.7096774193548387,
+              "precision": 0.9166666666666666,
+              "recall": 0.5789473684210527,
+              "support": 19
+            }
+          },
+          "pipeline_check_only": false,
+          "training_manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b"
+        },
+        "custom-all-test": {
+          "accuracy": 0.7941176470588235,
+          "balanced_accuracy": 0.7978082764079195,
+          "confusion_matrix": [
+            [
+              31,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              25,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              25,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              2,
+              1,
+              25,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              4,
+              0,
+              1,
+              23,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              0,
+              0,
+              0,
+              34,
+              0
+            ],
+            [
+              4,
+              1,
+              4,
+              0,
+              0,
+              0,
+              26
+            ]
+          ],
+          "images": 238,
+          "loss": 0.9281110903796029,
+          "macro_f1": 0.7979549581952483,
+          "per_class": {
+            "idle": {
+              "f1": 0.6966292134831461,
+              "precision": 0.5636363636363636,
+              "recall": 0.9117647058823529,
+              "support": 34
+            },
+            "mute": {
+              "f1": 0.8947368421052632,
+              "precision": 0.918918918918919,
+              "recall": 0.8717948717948718,
+              "support": 39
+            },
+            "next": {
+              "f1": 0.8333333333333334,
+              "precision": 0.9259259259259259,
+              "recall": 0.7575757575757576,
+              "support": 33
+            },
+            "pause": {
+              "f1": 0.8333333333333334,
+              "precision": 0.8064516129032258,
+              "recall": 0.8620689655172413,
+              "support": 29
+            },
+            "play": {
+              "f1": 0.78125,
+              "precision": 0.7352941176470589,
+              "recall": 0.8333333333333334,
+              "support": 30
+            },
+            "previous": {
+              "f1": 0.7076923076923077,
+              "precision": 0.8518518518518519,
+              "recall": 0.6052631578947368,
+              "support": 38
+            },
+            "unmute": {
+              "f1": 0.8387096774193549,
+              "precision": 0.9629629629629629,
+              "recall": 0.7428571428571429,
+              "support": 35
+            }
+          }
+        },
+        "custom-previous-test": {
+          "accuracy": 0.897196261682243,
+          "balanced_accuracy": 0.8915966386554622,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "checkpoint_sha256": "c6c2b7c7f16c6565a363a8edcb6ef5768653e9d48a2dc7c1936893e88b2f2caf",
+          "confusion_matrix": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "elapsed_seconds": 3.081630700995447,
+          "epoch": 18,
+          "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+          "images": 107,
+          "loss": 0.25410175769128535,
+          "macro_f1": 0.8924382374864795,
+          "per_class": {
+            "idle": {
+              "f1": 0.967741935483871,
+              "precision": 1.0,
+              "recall": 0.9375,
+              "support": 16
+            },
+            "mute": {
+              "f1": 0.9375,
+              "precision": 0.8823529411764706,
+              "recall": 1.0,
+              "support": 15
+            },
+            "next": {
+              "f1": 0.8275862068965517,
+              "precision": 0.8571428571428571,
+              "recall": 0.8,
+              "support": 15
+            },
+            "pause": {
+              "f1": 0.782608695652174,
+              "precision": 0.8181818181818182,
+              "recall": 0.75,
+              "support": 12
+            },
+            "play": {
+              "f1": 0.875,
+              "precision": 0.875,
+              "recall": 0.875,
+              "support": 16
+            },
+            "previous": {
+              "f1": 0.8888888888888888,
+              "precision": 0.8421052631578947,
+              "recall": 0.9411764705882353,
+              "support": 17
+            },
+            "unmute": {
+              "f1": 0.967741935483871,
+              "precision": 1.0,
+              "recall": 0.9375,
+              "support": 16
+            }
+          },
+          "pipeline_check_only": false,
+          "training_manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b"
+        },
+        "hagrid-test": {
+          "accuracy": 0.878420722790892,
+          "balanced_accuracy": 0.8534694449546951,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "confusion_matrix": [
+            [
+              2407,
+              88,
+              51,
+              31,
+              44,
+              3,
+              16
+            ],
+            [
+              22,
+              220,
+              1,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              55,
+              5,
+              468,
+              0,
+              2,
+              1,
+              3
+            ],
+            [
+              107,
+              1,
+              1,
+              423,
+              5,
+              1,
+              4
+            ],
+            [
+              69,
+              4,
+              3,
+              3,
+              220,
+              0,
+              2
+            ],
+            [
+              9,
+              1,
+              0,
+              0,
+              0,
+              254,
+              0
+            ],
+            [
+              37,
+              2,
+              6,
+              0,
+              0,
+              0,
+              213
+            ]
+          ],
+          "epoch": 18,
+          "images": 4787,
+          "loss": 0.45393030339525514,
+          "macro_f1": 0.8557916937826676,
+          "per_class": {
+            "idle": {
+              "f1": 0.9004863449307894,
+              "precision": 0.8895048041389505,
+              "recall": 0.9117424242424242,
+              "support": 2640
+            },
+            "mute": {
+              "f1": 0.9621212121212122,
+              "precision": 0.9621212121212122,
+              "recall": 0.9621212121212122,
+              "support": 264
+            },
+            "next": {
+              "f1": 0.8468468468468469,
+              "precision": 0.925601750547046,
+              "recall": 0.7804428044280443,
+              "support": 542
+            },
+            "pause": {
+              "f1": 0.8796992481203008,
+              "precision": 0.8830188679245283,
+              "recall": 0.8764044943820225,
+              "support": 534
+            },
+            "play": {
+              "f1": 0.773286467486819,
+              "precision": 0.6853582554517134,
+              "recall": 0.8870967741935484,
+              "support": 248
+            },
+            "previous": {
+              "f1": 0.7692307692307693,
+              "precision": 0.8118081180811808,
+              "recall": 0.7308970099667774,
+              "support": 301
+            },
+            "unmute": {
+              "f1": 0.8588709677419355,
+              "precision": 0.8949579831932774,
+              "recall": 0.8255813953488372,
+              "support": 258
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "hagrid",
+          "split": "test"
+        }
+      },
+      "training_artifact_sha256": {
+        "best.pt": "c6c2b7c7f16c6565a363a8edcb6ef5768653e9d48a2dc7c1936893e88b2f2caf",
+        "config.json": "46c1a9b1fd56332ad10263cff0bb4a826d8f4070afe11dfc7182d6258a4495d7",
+        "history.jsonl": "569f45da4479a16256f5350976d8f730a61e9ab796d4c781a08894737cc3184a",
+        "summary.json": "ac4c7ab9d3c6f0c31de65ecad5e8087f814874f9a1accb8cd42ca37968473254"
+      },
+      "training_manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+      "training_seed": 42,
+      "validation": {
+        "combined": {
+          "accuracy": 0.8868197806745293,
+          "balanced_accuracy": 0.8667849737866584,
+          "confusion_matrix": [
+            [
+              2416,
+              72,
+              49,
+              57,
+              33,
+              5,
+              12
+            ],
+            [
+              7,
+              258,
+              2,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              60,
+              7,
+              484,
+              0,
+              1,
+              1,
+              7
+            ],
+            [
+              77,
+              7,
+              2,
+              408,
+              9,
+              1,
+              5
+            ],
+            [
+              57,
+              7,
+              1,
+              3,
+              206,
+              1,
+              1
+            ],
+            [
+              13,
+              4,
+              1,
+              0,
+              0,
+              283,
+              0
+            ],
+            [
+              25,
+              3,
+              7,
+              2,
+              3,
+              1,
+              231
+            ]
+          ],
+          "images": 4833,
+          "loss": 0.4501087366671338,
+          "macro_f1": 0.8634917067733793,
+          "per_class": {
+            "idle": {
+              "f1": 0.9118701641819211,
+              "precision": 0.9099811676082863,
+              "recall": 0.913767019667171,
+              "support": 2644
+            },
+            "mute": {
+              "f1": 0.9496644295302014,
+              "precision": 0.9593220338983051,
+              "recall": 0.9401993355481728,
+              "support": 301
+            },
+            "next": {
+              "f1": 0.8335035750766088,
+              "precision": 0.8680851063829788,
+              "recall": 0.8015717092337917,
+              "support": 509
+            },
+            "pause": {
+              "f1": 0.8752260397830018,
+              "precision": 0.8864468864468864,
+              "recall": 0.8642857142857143,
+              "support": 560
+            },
+            "play": {
+              "f1": 0.8203497615262321,
+              "precision": 0.7206703910614525,
+              "recall": 0.9520295202952029,
+              "support": 271
+            },
+            "previous": {
+              "f1": 0.77882797731569,
+              "precision": 0.8142292490118577,
+              "recall": 0.7463768115942029,
+              "support": 276
+            },
+            "unmute": {
+              "f1": 0.875,
+              "precision": 0.90234375,
+              "recall": 0.8492647058823529,
+              "support": 272
+            }
+          }
+        },
+        "custom": {
+          "accuracy": 0.9568965517241379,
+          "balanced_accuracy": 0.9574579831932774,
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              14,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16
+            ]
+          ],
+          "images": 116,
+          "loss": 0.12474588124916472,
+          "macro_f1": 0.9576346080954377,
+          "per_class": {
+            "idle": {
+              "f1": 0.9714285714285714,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "support": 17
+            },
+            "mute": {
+              "f1": 0.9696969696969697,
+              "precision": 1.0,
+              "recall": 0.9411764705882353,
+              "support": 17
+            },
+            "next": {
+              "f1": 0.9032258064516129,
+              "precision": 1.0,
+              "recall": 0.8235294117647058,
+              "support": 17
+            },
+            "pause": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 14
+            },
+            "play": {
+              "f1": 0.9090909090909091,
+              "precision": 0.8823529411764706,
+              "recall": 0.9375,
+              "support": 16
+            },
+            "previous": {
+              "f1": 0.95,
+              "precision": 0.9047619047619048,
+              "recall": 1.0,
+              "support": 19
+            },
+            "unmute": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "hagrid": {
+          "accuracy": 0.8850964596141615,
+          "balanced_accuracy": 0.8621971547503485,
+          "confusion_matrix": [
+            [
+              2399,
+              72,
+              49,
+              57,
+              33,
+              5,
+              12
+            ],
+            [
+              7,
+              243,
+              2,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              60,
+              7,
+              470,
+              0,
+              1,
+              1,
+              7
+            ],
+            [
+              76,
+              6,
+              2,
+              394,
+              8,
+              1,
+              5
+            ],
+            [
+              57,
+              7,
+              1,
+              3,
+              187,
+              1,
+              1
+            ],
+            [
+              13,
+              3,
+              1,
+              0,
+              0,
+              267,
+              0
+            ],
+            [
+              25,
+              3,
+              7,
+              2,
+              3,
+              1,
+              215
+            ]
+          ],
+          "images": 4717,
+          "loss": 0.4581100280024072,
+          "macro_f1": 0.8586244403974075,
+          "per_class": {
+            "idle": {
+              "f1": 0.9114741641337386,
+              "precision": 0.9097459233978006,
+              "recall": 0.9132089836315188,
+              "support": 2627
+            },
+            "mute": {
+              "f1": 0.9484902309058615,
+              "precision": 0.956989247311828,
+              "recall": 0.9401408450704225,
+              "support": 284
+            },
+            "next": {
+              "f1": 0.8312236286919831,
+              "precision": 0.8640350877192983,
+              "recall": 0.8008130081300813,
+              "support": 492
+            },
+            "pause": {
+              "f1": 0.8719851576994434,
+              "precision": 0.8834586466165414,
+              "recall": 0.8608058608058609,
+              "support": 546
+            },
+            "play": {
+              "f1": 0.8154362416107382,
+              "precision": 0.7126099706744868,
+              "recall": 0.9529411764705882,
+              "support": 255
+            },
+            "previous": {
+              "f1": 0.7648261758691206,
+              "precision": 0.8060344827586207,
+              "recall": 0.7276264591439688,
+              "support": 257
+            },
+            "unmute": {
+              "f1": 0.8669354838709677,
+              "precision": 0.8958333333333334,
+              "recall": 0.83984375,
+              "support": 256
+            }
+          }
+        }
+      }
+    },
+    "v4": {
+      "checkpoint": "checkpoints/adapted-full-dataset-v4-29061396/best.pt",
+      "checkpoint_sha256": "80933194801932c80b06ed70c4896807993aa3ced43e67f75b1ffcd7e03b0005",
+      "custom_validation_reproduced": true,
+      "epoch": 16,
+      "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+      "pipeline_check_only": false,
+      "test": {
+        "combined-all-test": {
+          "accuracy": 0.8748258706467662,
+          "balanced_accuracy": 0.8689978925731854,
+          "confusion_matrix": [
+            [
+              2350,
+              50,
+              102,
+              70,
+              72,
+              4,
+              26
+            ],
+            [
+              34,
+              233,
+              3,
+              1,
+              2,
+              3,
+              2
+            ],
+            [
+              32,
+              1,
+              520,
+              0,
+              1,
+              0,
+              9
+            ],
+            [
+              68,
+              5,
+              2,
+              485,
+              8,
+              1,
+              6
+            ],
+            [
+              52,
+              3,
+              7,
+              2,
+              273,
+              0,
+              2
+            ],
+            [
+              9,
+              3,
+              2,
+              1,
+              0,
+              287,
+              1
+            ],
+            [
+              30,
+              1,
+              10,
+              3,
+              0,
+              1,
+              248
+            ]
+          ],
+          "images": 5025,
+          "loss": 0.4745707561898587,
+          "macro_f1": 0.8584917677925966,
+          "per_class": {
+            "idle": {
+              "f1": 0.895408649266527,
+              "precision": 0.912621359223301,
+              "recall": 0.8788332086761406,
+              "support": 2674
+            },
+            "mute": {
+              "f1": 0.9582637729549248,
+              "precision": 0.9695945945945946,
+              "recall": 0.9471947194719472,
+              "support": 303
+            },
+            "next": {
+              "f1": 0.8531222515391381,
+              "precision": 0.8629893238434164,
+              "recall": 0.8434782608695652,
+              "support": 575
+            },
+            "pause": {
+              "f1": 0.8602150537634409,
+              "precision": 0.804953560371517,
+              "recall": 0.9236234458259325,
+              "support": 563
+            },
+            "play": {
+              "f1": 0.8118466898954704,
+              "precision": 0.7871621621621622,
+              "recall": 0.8381294964028777,
+              "support": 278
+            },
+            "previous": {
+              "f1": 0.7856115107913669,
+              "precision": 0.7668539325842697,
+              "recall": 0.8053097345132744,
+              "support": 339
+            },
+            "unmute": {
+              "f1": 0.8449744463373083,
+              "precision": 0.8435374149659864,
+              "recall": 0.8464163822525598,
+              "support": 293
+            }
+          }
+        },
+        "custom-added-test": {
+          "accuracy": 0.9694656488549618,
+          "balanced_accuracy": 0.9664041055018499,
+          "checkpoint": "checkpoints/adapted-full-dataset-v4-29061396/best.pt",
+          "checkpoint_sha256": "80933194801932c80b06ed70c4896807993aa3ced43e67f75b1ffcd7e03b0005",
+          "confusion_matrix": [
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              17,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              16,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              21,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              24,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              18
+            ]
+          ],
+          "elapsed_seconds": 3.722632020013407,
+          "epoch": 16,
+          "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+          "images": 131,
+          "loss": 0.20156348889110653,
+          "macro_f1": 0.9675219407216981,
+          "per_class": {
+            "idle": {
+              "f1": 0.9473684210526315,
+              "precision": 0.9,
+              "recall": 1.0,
+              "support": 18
+            },
+            "mute": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 24
+            },
+            "next": {
+              "f1": 0.9411764705882353,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "support": 18
+            },
+            "pause": {
+              "f1": 0.9714285714285714,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "support": 17
+            },
+            "play": {
+              "f1": 0.9629629629629629,
+              "precision": 1.0,
+              "recall": 0.9285714285714286,
+              "support": 14
+            },
+            "previous": {
+              "f1": 0.9767441860465116,
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "support": 21
+            },
+            "unmute": {
+              "f1": 0.972972972972973,
+              "precision": 1.0,
+              "recall": 0.9473684210526315,
+              "support": 19
+            }
+          },
+          "pipeline_check_only": false,
+          "training_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4"
+        },
+        "custom-all-test": {
+          "accuracy": 0.9285714285714286,
+          "balanced_accuracy": 0.9277995335049736,
+          "confusion_matrix": [
+            [
+              32,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              26,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              29,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              28,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              35,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              38,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              33
+            ]
+          ],
+          "images": 238,
+          "loss": 0.3935571435619803,
+          "macro_f1": 0.9273700434985205,
+          "per_class": {
+            "idle": {
+              "f1": 0.9014084507042254,
+              "precision": 0.8648648648648649,
+              "recall": 0.9411764705882353,
+              "support": 34
+            },
+            "mute": {
+              "f1": 0.95,
+              "precision": 0.926829268292683,
+              "recall": 0.9743589743589743,
+              "support": 39
+            },
+            "next": {
+              "f1": 0.8888888888888888,
+              "precision": 0.9333333333333333,
+              "recall": 0.8484848484848485,
+              "support": 33
+            },
+            "pause": {
+              "f1": 0.9508196721311475,
+              "precision": 0.90625,
+              "recall": 1.0,
+              "support": 29
+            },
+            "play": {
+              "f1": 0.896551724137931,
+              "precision": 0.9285714285714286,
+              "recall": 0.8666666666666667,
+              "support": 30
+            },
+            "previous": {
+              "f1": 0.9333333333333333,
+              "precision": 0.9459459459459459,
+              "recall": 0.9210526315789473,
+              "support": 38
+            },
+            "unmute": {
+              "f1": 0.9705882352941176,
+              "precision": 1.0,
+              "recall": 0.9428571428571428,
+              "support": 35
+            }
+          }
+        },
+        "custom-previous-test": {
+          "accuracy": 0.8785046728971962,
+          "balanced_accuracy": 0.8831232492997199,
+          "checkpoint": "checkpoints/adapted-full-dataset-v4-29061396/best.pt",
+          "checkpoint_sha256": "80933194801932c80b06ed70c4896807993aa3ced43e67f75b1ffcd7e03b0005",
+          "confusion_matrix": [
+            [
+              14,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              13,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "elapsed_seconds": 3.053193773026578,
+          "epoch": 16,
+          "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+          "images": 107,
+          "loss": 0.6286147955422089,
+          "macro_f1": 0.8793713701945071,
+          "per_class": {
+            "idle": {
+              "f1": 0.8484848484848485,
+              "precision": 0.8235294117647058,
+              "recall": 0.875,
+              "support": 16
+            },
+            "mute": {
+              "f1": 0.875,
+              "precision": 0.8235294117647058,
+              "recall": 0.9333333333333333,
+              "support": 15
+            },
+            "next": {
+              "f1": 0.8275862068965517,
+              "precision": 0.8571428571428571,
+              "recall": 0.8,
+              "support": 15
+            },
+            "pause": {
+              "f1": 0.9230769230769231,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "support": 12
+            },
+            "play": {
+              "f1": 0.8387096774193549,
+              "precision": 0.8666666666666667,
+              "recall": 0.8125,
+              "support": 16
+            },
+            "previous": {
+              "f1": 0.875,
+              "precision": 0.9333333333333333,
+              "recall": 0.8235294117647058,
+              "support": 17
+            },
+            "unmute": {
+              "f1": 0.967741935483871,
+              "precision": 1.0,
+              "recall": 0.9375,
+              "support": 16
+            }
+          },
+          "pipeline_check_only": false,
+          "training_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4"
+        },
+        "hagrid-test": {
+          "accuracy": 0.8721537497388762,
+          "balanced_accuracy": 0.863224233640561,
+          "checkpoint": "checkpoints/adapted-full-dataset-v4-29061396/best.pt",
+          "checkpoint_sha256": "80933194801932c80b06ed70c4896807993aa3ced43e67f75b1ffcd7e03b0005",
+          "confusion_matrix": [
+            [
+              2318,
+              50,
+              102,
+              70,
+              72,
+              2,
+              26
+            ],
+            [
+              32,
+              207,
+              3,
+              0,
+              2,
+              2,
+              2
+            ],
+            [
+              32,
+              1,
+              491,
+              0,
+              1,
+              0,
+              9
+            ],
+            [
+              67,
+              3,
+              2,
+              457,
+              6,
+              1,
+              6
+            ],
+            [
+              51,
+              3,
+              6,
+              1,
+              238,
+              0,
+              2
+            ],
+            [
+              9,
+              3,
+              1,
+              1,
+              0,
+              249,
+              1
+            ],
+            [
+              29,
+              1,
+              9,
+              3,
+              0,
+              1,
+              215
+            ]
+          ],
+          "elapsed_seconds": 159.22227295397897,
+          "epoch": 16,
+          "evaluation_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+          "images": 4787,
+          "loss": 0.47859858986552933,
+          "macro_f1": 0.8514103932935891,
+          "per_class": {
+            "idle": {
+              "f1": 0.895326380842024,
+              "precision": 0.913317572892041,
+              "recall": 0.878030303030303,
+              "support": 2640
+            },
+            "mute": {
+              "f1": 0.9595375722543352,
+              "precision": 0.9764705882352941,
+              "recall": 0.9431818181818182,
+              "support": 264
+            },
+            "next": {
+              "f1": 0.851024208566108,
+              "precision": 0.8590225563909775,
+              "recall": 0.8431734317343174,
+              "support": 542
+            },
+            "pause": {
+              "f1": 0.8554006968641115,
+              "precision": 0.7996742671009772,
+              "recall": 0.9194756554307116,
+              "support": 534
+            },
+            "play": {
+              "f1": 0.8023255813953488,
+              "precision": 0.7723880597014925,
+              "recall": 0.8346774193548387,
+              "support": 248
+            },
+            "previous": {
+              "f1": 0.7677419354838709,
+              "precision": 0.7460815047021944,
+              "recall": 0.7906976744186046,
+              "support": 301
+            },
+            "unmute": {
+              "f1": 0.8285163776493256,
+              "precision": 0.8237547892720306,
+              "recall": 0.8333333333333334,
+              "support": 258
+            }
+          },
+          "pipeline_check_only": false,
+          "training_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4"
+        }
+      },
+      "training_artifact_sha256": {
+        "best.pt": "80933194801932c80b06ed70c4896807993aa3ced43e67f75b1ffcd7e03b0005",
+        "config.json": "56e8fc2cd0e23d1daf718ac5d92a9e9a4cd7e825e87ec5bd33b510ae455f5edc",
+        "history.jsonl": "a102c0051d6e8a86b5d851c6b121c695ed0aa398e9dcec38b9f8e3a64e803607",
+        "summary.json": "e12ca62ea5ff210c5b119ebed7c6e9794cd6a32f0b1c8f5969c8a2f58cfe90a2"
+      },
+      "training_manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+      "training_seed": 42,
+      "validation": {
+        "combined": {
+          "accuracy": 0.8874118831822759,
+          "balanced_accuracy": 0.8767659255523095,
+          "confusion_matrix": [
+            [
+              2394,
+              50,
+              86,
+              68,
+              44,
+              4,
+              16
+            ],
+            [
+              18,
+              256,
+              4,
+              1,
+              2,
+              4,
+              0
+            ],
+            [
+              38,
+              3,
+              528,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              70,
+              1,
+              4,
+              432,
+              15,
+              3,
+              2
+            ],
+            [
+              52,
+              3,
+              4,
+              1,
+              235,
+              1,
+              2
+            ],
+            [
+              8,
+              4,
+              2,
+              0,
+              0,
+              310,
+              1
+            ],
+            [
+              21,
+              2,
+              12,
+              1,
+              3,
+              1,
+              251
+            ]
+          ],
+          "images": 4965,
+          "loss": 0.41517221637647916,
+          "macro_f1": 0.8695987164585446,
+          "per_class": {
+            "idle": {
+              "f1": 0.9097472924187726,
+              "precision": 0.9204152249134948,
+              "recall": 0.8993238166791886,
+              "support": 2662
+            },
+            "mute": {
+              "f1": 0.9567901234567902,
+              "precision": 0.9597523219814241,
+              "recall": 0.9538461538461539,
+              "support": 325
+            },
+            "next": {
+              "f1": 0.8388349514563107,
+              "precision": 0.8588469184890656,
+              "recall": 0.8197343453510436,
+              "support": 527
+            },
+            "pause": {
+              "f1": 0.8677074774034511,
+              "precision": 0.825,
+              "recall": 0.9150779896013865,
+              "support": 577
+            },
+            "play": {
+              "f1": 0.847682119205298,
+              "precision": 0.8025078369905956,
+              "recall": 0.8982456140350877,
+              "support": 285
+            },
+            "previous": {
+              "f1": 0.7872696817420436,
+              "precision": 0.7859531772575251,
+              "recall": 0.7885906040268457,
+              "support": 298
+            },
+            "unmute": {
+              "f1": 0.8791593695271454,
+              "precision": 0.8964285714285715,
+              "recall": 0.8625429553264605,
+              "support": 291
+            }
+          }
+        },
+        "custom": {
+          "accuracy": 0.967741935483871,
+          "balanced_accuracy": 0.9678612908578066,
+          "confusion_matrix": [
+            [
+              35,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              29,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              31,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              31,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              39,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              41,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              34
+            ]
+          ],
+          "images": 248,
+          "loss": 0.07969589590004855,
+          "macro_f1": 0.9680902661262596,
+          "per_class": {
+            "idle": {
+              "f1": 0.9333333333333333,
+              "precision": 0.875,
+              "recall": 1.0,
+              "support": 35
+            },
+            "mute": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 41
+            },
+            "next": {
+              "f1": 0.9393939393939394,
+              "precision": 1.0,
+              "recall": 0.8857142857142857,
+              "support": 35
+            },
+            "pause": {
+              "f1": 0.9841269841269841,
+              "precision": 0.96875,
+              "recall": 1.0,
+              "support": 31
+            },
+            "play": {
+              "f1": 0.9830508474576272,
+              "precision": 1.0,
+              "recall": 0.9666666666666667,
+              "support": 30
+            },
+            "previous": {
+              "f1": 0.9512195121951219,
+              "precision": 0.9512195121951219,
+              "recall": 0.9512195121951219,
+              "support": 41
+            },
+            "unmute": {
+              "f1": 0.9855072463768116,
+              "precision": 1.0,
+              "recall": 0.9714285714285714,
+              "support": 35
+            }
+          }
+        },
+        "hagrid": {
+          "accuracy": 0.883188467246131,
+          "balanced_accuracy": 0.8672801273735011,
+          "confusion_matrix": [
+            [
+              2359,
+              50,
+              86,
+              68,
+              44,
+              4,
+              16
+            ],
+            [
+              17,
+              227,
+              4,
+              1,
+              2,
+              4,
+              0
+            ],
+            [
+              38,
+              3,
+              497,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              68,
+              1,
+              4,
+              401,
+              13,
+              3,
+              2
+            ],
+            [
+              50,
+              3,
+              4,
+              1,
+              196,
+              1,
+              2
+            ],
+            [
+              8,
+              4,
+              2,
+              0,
+              0,
+              269,
+              1
+            ],
+            [
+              21,
+              2,
+              11,
+              1,
+              3,
+              1,
+              217
+            ]
+          ],
+          "images": 4717,
+          "loss": 0.4328101488501181,
+          "macro_f1": 0.8588532555704165,
+          "per_class": {
+            "idle": {
+              "f1": 0.9094063222821896,
+              "precision": 0.9211245607184694,
+              "recall": 0.8979824895317853,
+              "support": 2627
+            },
+            "mute": {
+              "f1": 0.950530035335689,
+              "precision": 0.9539007092198581,
+              "recall": 0.9471830985915493,
+              "support": 284
+            },
+            "next": {
+              "f1": 0.8319502074688797,
+              "precision": 0.8495762711864406,
+              "recall": 0.8150406504065041,
+              "support": 492
+            },
+            "pause": {
+              "f1": 0.8613518197573656,
+              "precision": 0.8174342105263158,
+              "recall": 0.9102564102564102,
+              "support": 546
+            },
+            "play": {
+              "f1": 0.8330275229357799,
+              "precision": 0.7827586206896552,
+              "recall": 0.8901960784313725,
+              "support": 255
+            },
+            "previous": {
+              "f1": 0.7611650485436893,
+              "precision": 0.7596899224806202,
+              "recall": 0.7626459143968871,
+              "support": 257
+            },
+            "unmute": {
+              "f1": 0.8645418326693227,
+              "precision": 0.8821138211382114,
+              "recall": 0.84765625,
+              "support": 256
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_custom_test": {
+    "custom-added-test": {
+      "both_correct": 93,
+      "both_wrong": 4,
+      "fixed_by_v4": 34,
+      "regressed_in_v4": 0
+    },
+    "custom-previous-test": {
+      "both_correct": 91,
+      "both_wrong": 8,
+      "fixed_by_v4": 3,
+      "regressed_in_v4": 5
+    }
+  },
+  "protocol": "Fixed validation-selected checkpoints; identical test cohorts for both models. v3 public metrics reused only after checkpoint, data, environment, and provenance verification.",
+  "unchanged_parent_rows": 32576
+}

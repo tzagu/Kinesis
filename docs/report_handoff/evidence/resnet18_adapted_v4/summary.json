@@ -1,0 +1,8 @@
+{
+  "best_epoch": 16,
+  "best_validation_score": 0.913471760848338,
+  "elapsed_seconds": 2930.659974900016,
+  "epochs_completed": 20,
+  "peak_gpu_memory_bytes": 650101760,
+  "pipeline_check_only": false
+}

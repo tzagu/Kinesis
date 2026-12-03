@@ -1,0 +1,7 @@
+# Compatible pairs are resolved together; freeze the resolved environment per machine.
+# Local CPU: pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+# Nibi: install this file from the Alliance wheelhouse after loading Python modules.
+torch>=2.3,<3
+torchvision>=0.18,<1
+numpy>=1.26,<3
+Pillow>=10,<14

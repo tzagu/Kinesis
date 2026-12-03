@@ -1,0 +1,806 @@
+{
+  "aggregation": "Combined metrics use the pooled confusion matrix; loss is image-weighted.",
+  "classes": [
+    "idle",
+    "play",
+    "pause",
+    "next",
+    "previous",
+    "mute",
+    "unmute"
+  ],
+  "created_at_utc": "2026-11-29T19:31:30.546801+00:00",
+  "dataset": "data/processed/dataset-v3",
+  "evaluation_note": "No model, split, label, or decision-threshold changes were made using these test results.",
+  "limitations": [
+    "Custom data is one participant and mixed sessions: evaluation concerns familiar recording conditions, not unseen people/sessions.",
+    "Temporal/perceptual grouping reduces near-duplicate overlap but does not remove all within-session correlation.",
+    "Partitions reuse images from earlier experiments; train new models from ImageNet, not old gesture checkpoints.",
+    "Revised test images include frames used in earlier training/validation; this is a new partition, not a fresh external blind test.",
+    "Public idle means unsupported gestures, not necessarily no-hand frames.",
+    "No-gesture hand annotations accompanying commands are not standalone idle images."
+  ],
+  "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+  "models": {
+    "adapted": {
+      "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+      "checkpoint_sha256": "c6c2b7c7f16c6565a363a8edcb6ef5768653e9d48a2dc7c1936893e88b2f2caf",
+      "custom_validation_confusion_matches_nibi": true,
+      "environment": {
+        "device": "cpu",
+        "pillow": "13.0.0",
+        "python": "3.12.7",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu"
+      },
+      "selected_epoch": 18,
+      "test": {
+        "combined": {
+          "accuracy": 0.8788312219043727,
+          "balanced_accuracy": 0.8558957055570525,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "confusion_matrix": [
+            [
+              2422,
+              88,
+              51,
+              31,
+              44,
+              4,
+              16
+            ],
+            [
+              22,
+              234,
+              1,
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              55,
+              5,
+              477,
+              0,
+              5,
+              1,
+              3
+            ],
+            [
+              107,
+              3,
+              2,
+              435,
+              5,
+              1,
+              4
+            ],
+            [
+              69,
+              4,
+              3,
+              4,
+              236,
+              0,
+              2
+            ],
+            [
+              9,
+              1,
+              0,
+              0,
+              0,
+              269,
+              0
+            ],
+            [
+              37,
+              2,
+              7,
+              0,
+              0,
+              0,
+              228
+            ]
+          ],
+          "epoch": 18,
+          "images": 4894,
+          "loss": 0.4495613507204851,
+          "macro_f1": 0.8579756957249846,
+          "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+          "per_class": {
+            "idle": {
+              "f1": 0.90087409336061,
+              "precision": 0.8901139287026828,
+              "recall": 0.9118975903614458,
+              "support": 2656
+            },
+            "mute": {
+              "f1": 0.9607142857142857,
+              "precision": 0.9572953736654805,
+              "recall": 0.96415770609319,
+              "support": 279
+            },
+            "next": {
+              "f1": 0.8463035019455253,
+              "precision": 0.9235668789808917,
+              "recall": 0.7809694793536804,
+              "support": 557
+            },
+            "pause": {
+              "f1": 0.8776448942042319,
+              "precision": 0.8817005545286506,
+              "recall": 0.8736263736263736,
+              "support": 546
+            },
+            "play": {
+              "f1": 0.778702163061564,
+              "precision": 0.6943620178041543,
+              "recall": 0.8863636363636364,
+              "support": 264
+            },
+            "previous": {
+              "f1": 0.7763157894736842,
+              "precision": 0.8137931034482758,
+              "recall": 0.7421383647798742,
+              "support": 318
+            },
+            "unmute": {
+              "f1": 0.8652751423149905,
+              "precision": 0.9011857707509882,
+              "recall": 0.8321167883211679,
+              "support": 274
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "combined",
+          "split": "test"
+        },
+        "custom": {
+          "accuracy": 0.897196261682243,
+          "balanced_accuracy": 0.8915966386554622,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "confusion_matrix": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "environment": {
+            "device": "cpu",
+            "pillow": "13.0.0",
+            "python": "3.12.7",
+            "torch": "2.15.0+cpu",
+            "torchvision": "0.29.2+cpu"
+          },
+          "epoch": 18,
+          "images": 107,
+          "loss": 0.25410175769128535,
+          "macro_f1": 0.8924382374864795,
+          "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+          "per_class": {
+            "idle": {
+              "f1": 0.967741935483871,
+              "precision": 1.0,
+              "recall": 0.9375,
+              "support": 16
+            },
+            "mute": {
+              "f1": 0.9375,
+              "precision": 0.8823529411764706,
+              "recall": 1.0,
+              "support": 15
+            },
+            "next": {
+              "f1": 0.8275862068965517,
+              "precision": 0.8571428571428571,
+              "recall": 0.8,
+              "support": 15
+            },
+            "pause": {
+              "f1": 0.782608695652174,
+              "precision": 0.8181818181818182,
+              "recall": 0.75,
+              "support": 12
+            },
+            "play": {
+              "f1": 0.875,
+              "precision": 0.875,
+              "recall": 0.875,
+              "support": 16
+            },
+            "previous": {
+              "f1": 0.8888888888888888,
+              "precision": 0.8421052631578947,
+              "recall": 0.9411764705882353,
+              "support": 17
+            },
+            "unmute": {
+              "f1": 0.967741935483871,
+              "precision": 1.0,
+              "recall": 0.9375,
+              "support": 16
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "custom",
+          "split": "test"
+        },
+        "hagrid": {
+          "accuracy": 0.878420722790892,
+          "balanced_accuracy": 0.8534694449546951,
+          "checkpoint": "checkpoints/adapted-full-dataset-v3-29037237/best.pt",
+          "confusion_matrix": [
+            [
+              2407,
+              88,
+              51,
+              31,
+              44,
+              3,
+              16
+            ],
+            [
+              22,
+              220,
+              1,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              55,
+              5,
+              468,
+              0,
+              2,
+              1,
+              3
+            ],
+            [
+              107,
+              1,
+              1,
+              423,
+              5,
+              1,
+              4
+            ],
+            [
+              69,
+              4,
+              3,
+              3,
+              220,
+              0,
+              2
+            ],
+            [
+              9,
+              1,
+              0,
+              0,
+              0,
+              254,
+              0
+            ],
+            [
+              37,
+              2,
+              6,
+              0,
+              0,
+              0,
+              213
+            ]
+          ],
+          "epoch": 18,
+          "images": 4787,
+          "loss": 0.45393030339525514,
+          "macro_f1": 0.8557916937826676,
+          "per_class": {
+            "idle": {
+              "f1": 0.9004863449307894,
+              "precision": 0.8895048041389505,
+              "recall": 0.9117424242424242,
+              "support": 2640
+            },
+            "mute": {
+              "f1": 0.9621212121212122,
+              "precision": 0.9621212121212122,
+              "recall": 0.9621212121212122,
+              "support": 264
+            },
+            "next": {
+              "f1": 0.8468468468468469,
+              "precision": 0.925601750547046,
+              "recall": 0.7804428044280443,
+              "support": 542
+            },
+            "pause": {
+              "f1": 0.8796992481203008,
+              "precision": 0.8830188679245283,
+              "recall": 0.8764044943820225,
+              "support": 534
+            },
+            "play": {
+              "f1": 0.773286467486819,
+              "precision": 0.6853582554517134,
+              "recall": 0.8870967741935484,
+              "support": 248
+            },
+            "previous": {
+              "f1": 0.7692307692307693,
+              "precision": 0.8118081180811808,
+              "recall": 0.7308970099667774,
+              "support": 301
+            },
+            "unmute": {
+              "f1": 0.8588709677419355,
+              "precision": 0.8949579831932774,
+              "recall": 0.8255813953488372,
+              "support": 258
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "hagrid",
+          "split": "test"
+        }
+      },
+      "training_seed": 42,
+      "training_source_hashes_verified": true
+    },
+    "baseline": {
+      "checkpoint": "checkpoints/baseline-full-dataset-v3-29033502/best.pt",
+      "checkpoint_sha256": "14e65ee715c39a23e6f73bd06badfa792d360171472cceafb6a768eebe294639",
+      "custom_validation_confusion_matches_nibi": true,
+      "environment": {
+        "device": "cpu",
+        "pillow": "13.0.0",
+        "python": "3.12.7",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu"
+      },
+      "selected_epoch": 12,
+      "test": {
+        "combined": {
+          "accuracy": 0.8426644871270944,
+          "balanced_accuracy": 0.828299821976617,
+          "checkpoint": "checkpoints/baseline-full-dataset-v3-29033502/best.pt",
+          "confusion_matrix": [
+            [
+              2274,
+              20,
+              204,
+              55,
+              56,
+              7,
+              40
+            ],
+            [
+              49,
+              200,
+              3,
+              0,
+              3,
+              9,
+              0
+            ],
+            [
+              27,
+              2,
+              509,
+              2,
+              1,
+              0,
+              5
+            ],
+            [
+              115,
+              2,
+              3,
+              421,
+              5,
+              3,
+              8
+            ],
+            [
+              73,
+              3,
+              6,
+              6,
+              226,
+              3,
+              1
+            ],
+            [
+              9,
+              1,
+              2,
+              0,
+              1,
+              265,
+              1
+            ],
+            [
+              19,
+              4,
+              19,
+              1,
+              1,
+              1,
+              229
+            ]
+          ],
+          "epoch": 12,
+          "images": 4894,
+          "loss": 0.5197478798440721,
+          "macro_f1": 0.8240961533883319,
+          "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+          "per_class": {
+            "idle": {
+              "f1": 0.8709306779011873,
+              "precision": 0.8862042088854248,
+              "recall": 0.8561746987951807,
+              "support": 2656
+            },
+            "mute": {
+              "f1": 0.9347442680776014,
+              "precision": 0.9201388888888888,
+              "recall": 0.9498207885304659,
+              "support": 279
+            },
+            "next": {
+              "f1": 0.8080614203454894,
+              "precision": 0.8680412371134021,
+              "recall": 0.755834829443447,
+              "support": 557
+            },
+            "pause": {
+              "f1": 0.7879256965944272,
+              "precision": 0.6823056300268097,
+              "recall": 0.9322344322344323,
+              "support": 546
+            },
+            "play": {
+              "f1": 0.8064516129032258,
+              "precision": 0.8620689655172413,
+              "recall": 0.7575757575757576,
+              "support": 264
+            },
+            "previous": {
+              "f1": 0.7397708674304418,
+              "precision": 0.7713310580204779,
+              "recall": 0.710691823899371,
+              "support": 318
+            },
+            "unmute": {
+              "f1": 0.8207885304659498,
+              "precision": 0.8063380281690141,
+              "recall": 0.8357664233576643,
+              "support": 274
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "combined",
+          "split": "test"
+        },
+        "custom": {
+          "accuracy": 0.6261682242990654,
+          "balanced_accuracy": 0.6297268907563025,
+          "checkpoint": "checkpoints/baseline-full-dataset-v3-29033502/best.pt",
+          "confusion_matrix": [
+            [
+              14,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              10,
+              0,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              10,
+              1,
+              0,
+              0
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              0,
+              1,
+              10,
+              0
+            ],
+            [
+              3,
+              1,
+              3,
+              0,
+              1,
+              1,
+              7
+            ]
+          ],
+          "environment": {
+            "device": "cpu",
+            "pillow": "13.0.0",
+            "python": "3.12.7",
+            "torch": "2.15.0+cpu",
+            "torchvision": "0.29.2+cpu"
+          },
+          "epoch": 12,
+          "images": 107,
+          "loss": 1.541818725728543,
+          "macro_f1": 0.6429636598347825,
+          "manifest_sha256": "fa2c8749b5a15c2cd6b57fb1e4b3bc526abf6d2425fa77dba76c6e8dd456cc0b",
+          "per_class": {
+            "idle": {
+              "f1": 0.5283018867924528,
+              "precision": 0.3783783783783784,
+              "recall": 0.875,
+              "support": 16
+            },
+            "mute": {
+              "f1": 0.7142857142857143,
+              "precision": 0.7692307692307693,
+              "recall": 0.6666666666666666,
+              "support": 15
+            },
+            "next": {
+              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "support": 15
+            },
+            "pause": {
+              "f1": 0.6666666666666666,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "support": 12
+            },
+            "play": {
+              "f1": 0.6666666666666666,
+              "precision": 0.7142857142857143,
+              "recall": 0.625,
+              "support": 16
+            },
+            "previous": {
+              "f1": 0.5161290322580645,
+              "precision": 0.5714285714285714,
+              "recall": 0.47058823529411764,
+              "support": 17
+            },
+            "unmute": {
+              "f1": 0.6086956521739131,
+              "precision": 1.0,
+              "recall": 0.4375,
+              "support": 16
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "custom",
+          "split": "test"
+        },
+        "hagrid": {
+          "accuracy": 0.8475036557342803,
+          "balanced_accuracy": 0.8384744524882892,
+          "checkpoint": "checkpoints/baseline-full-dataset-v3-29033502/best.pt",
+          "confusion_matrix": [
+            [
+              2260,
+              19,
+              204,
+              55,
+              56,
+              6,
+              40
+            ],
+            [
+              47,
+              190,
+              3,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              24,
+              1,
+              501,
+              2,
+              1,
+              0,
+              5
+            ],
+            [
+              111,
+              2,
+              3,
+              411,
+              4,
+              3,
+              8
+            ],
+            [
+              65,
+              2,
+              6,
+              6,
+              218,
+              3,
+              1
+            ],
+            [
+              6,
+              1,
+              1,
+              0,
+              0,
+              255,
+              1
+            ],
+            [
+              16,
+              3,
+              16,
+              1,
+              0,
+              0,
+              222
+            ]
+          ],
+          "epoch": 12,
+          "images": 4787,
+          "loss": 0.49690234391141314,
+          "macro_f1": 0.8308860272900881,
+          "per_class": {
+            "idle": {
+              "f1": 0.8744437995743858,
+              "precision": 0.8936338473705022,
+              "recall": 0.8560606060606061,
+              "support": 2640
+            },
+            "mute": {
+              "f1": 0.9461966604823747,
+              "precision": 0.9272727272727272,
+              "recall": 0.9659090909090909,
+              "support": 264
+            },
+            "next": {
+              "f1": 0.8082595870206489,
+              "precision": 0.8652631578947368,
+              "recall": 0.7583025830258303,
+              "support": 542
+            },
+            "pause": {
+              "f1": 0.7902208201892744,
+              "precision": 0.6825613079019074,
+              "recall": 0.9382022471910112,
+              "support": 534
+            },
+            "play": {
+              "f1": 0.8154506437768241,
+              "precision": 0.8715596330275229,
+              "recall": 0.7661290322580645,
+              "support": 248
+            },
+            "previous": {
+              "f1": 0.7517241379310344,
+              "precision": 0.7813620071684588,
+              "recall": 0.7242524916943521,
+              "support": 301
+            },
+            "unmute": {
+              "f1": 0.8299065420560747,
+              "precision": 0.8014440433212996,
+              "recall": 0.8604651162790697,
+              "support": 258
+            }
+          },
+          "pipeline_check_only": false,
+          "source": "hagrid",
+          "split": "test"
+        }
+      },
+      "training_seed": 42,
+      "training_source_hashes_verified": true
+    }
+  },
+  "selection": "Checkpoints selected by mean public/custom validation macro F1, before test evaluation.",
+  "split": "test"
+}

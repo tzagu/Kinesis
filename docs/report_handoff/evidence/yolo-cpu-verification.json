@@ -1,0 +1,39 @@
+{
+  "checkpoint_sha256": "e272bf5fd5b97a7d4d19d3f922397cf662c090fadf90b12651ad74b076987472",
+  "manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+  "cluster_environment": {
+    "device": "cuda",
+    "pillow": "12.3.0",
+    "python": "3.11.5",
+    "torch": "2.14.1",
+    "torchvision": "0.29.2"
+  },
+  "local_environment": {
+    "device": "cpu",
+    "pillow": "13.0.0",
+    "python": "3.12.7",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "cohorts": [
+    {
+      "source": "hagrid",
+      "images": 4787,
+      "changed_predictions": 8,
+      "corrected_predictions": 4,
+      "regressed_predictions": 4,
+      "maximum_probability_difference": 0.08335298299789429
+    },
+    {
+      "source": "custom",
+      "images": 238,
+      "changed_predictions": 0,
+      "corrected_predictions": 0,
+      "regressed_predictions": 0,
+      "maximum_probability_difference": 0.009585857391357422
+    }
+  ],
+  "all_test_labels_match": false,
+  "report_metric_source": "local CPU evaluation, matching the ResNet evaluation environment",
+  "note": "CPU and Nibi predictions were compared per image. Backend and library versions differ; a single cause of numerical differences was not isolated. No retraining or selection changes."
+}

@@ -1,0 +1,8 @@
+class_id,label,public_labels,custom_pose
+0,idle,unsupported public gestures,neutral / hands lowered
+1,play,like,thumbs up
+2,pause,"palm, stop",open palm
+3,next,"peace, peace_inverted",peace / two raised fingers
+4,previous,one,one raised index finger
+5,mute,mute,finger to lips
+6,unmute,ok,OK sign

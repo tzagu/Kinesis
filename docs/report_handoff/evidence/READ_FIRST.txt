@@ -1,0 +1,3 @@
+Custom data contains two people taking turns under the shared P001 ID. Person identity was not recorded per image. Frozen historical JSON files say one participant because they count IDs; do not repeat that as a human count. Custom splits mix sessions and are not person-disjoint.
+
+Historical evidence is copied byte-for-byte, including outdated prose about the participant count. Metric values remain unchanged. Source-code SHA256 inside each training config records code at training time; later YOLO extensions legitimately change current source files. Do not claim the current tree is byte-identical to the older runs.

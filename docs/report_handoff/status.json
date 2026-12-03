@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-12-03T15:57:00.471371+00:00",
+  "yolo_test_results": "included",
+  "paired_cpu_benchmark": true,
+  "yolo_cpu_comparison_complete": true,
+  "yolo_report_metric_source": "local CPU",
+  "manifest_sha256": "15c32eeb0329e7e33b00bbdcc9b2d8955c475501289a691ce85d4c82ab7dccc4",
+  "participant_correction": "Custom data contains two people taking turns under the shared P001 ID. Person identity was not recorded per image. Frozen historical JSON files say one participant because they count IDs; do not repeat that as a human count. Custom splits mix sessions and are not person-disjoint.",
+  "generator_sha256": "d829823627add3fe9daddbdec8a66441d284cc71fff62384fc409a586fbb1d19",
+  "metric_rows": 21,
+  "figures": 11
+}

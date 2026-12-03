@@ -1,0 +1,22 @@
+# Datasets and model weights
+/data/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Generated files
+*.log
+.env
+
+# Dataset inspection images
+results/dataset_audit/
+
+# Personal video narration script
+docs/video_script.md

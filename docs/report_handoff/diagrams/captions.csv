@@ -1,0 +1,8 @@
+diagram,caption
+system-overview,Kinesis live system. Every frame is classified on the CPU; only gestures that pass the confirmation gate are sent to VLC over MPRIS/D-Bus by a single worker thread. The preview is mirrored for display only; frames are never saved.
+gesture-state-machine,"Gesture confirmation controller (src/control/gestures.py). Commands fire once per held pose, only after a confident idle re-arms the controller and the cooldown has passed."
+data-pipeline,Data preparation for the frozen dataset-v4. Public images are split by participant; custom images are split by capture group so near-identical frames never cross splits.
+resnet18-transfer,Transfer learning with ResNet18. The ImageNet 1000-class head is replaced by a 7-class head and the whole network is fine-tuned.
+training-procedure,"Training procedure: class-balanced sampling with a 20% custom share, per-batch optimisation, per-epoch checkpoint selection on mean public/custom validation macro F1, and the laptop/Nibi workflow."
+evaluation-design,Evaluation design and headline test macro F1. Each row compares two models on identical test cohorts; public and custom results are reported separately. YOLO scores come from the local CPU evaluation used in RESULTS.
+yolo-comparison-design,"Controlled ResNet18 / YOLO26n-cls comparison. Data, preprocessing geometry, sampler, optimiser, seed, epoch budget and selection rule are shared; only the network and its input normalisation differ. One seed, no architecture-specific tuning."

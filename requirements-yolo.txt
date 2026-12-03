@@ -1,0 +1,4 @@
+# Isolated comparison environment; retain the base environment's Torch/CUDA pair.
+ultralytics==8.4.226
+# Match the tested local environment; install its runtime as a binary wheel.
+polars==2.2.0
